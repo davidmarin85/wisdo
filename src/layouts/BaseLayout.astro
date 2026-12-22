@@ -1,5 +1,6 @@
 ---
 import SEO from '@components/SEO.astro';
+import Analytics from '@components/Analytics.astro';
 import Nav from '@components/Nav.astro';
 import '@styles/global.css';
 
@@ -47,6 +48,7 @@ const user = Astro.locals.user
       canonical={canonical}
       ogImage={ogImage}
     />
+    <Analytics />
   </head>
   <body>
     <Nav user={user} variant={navVariant} />
