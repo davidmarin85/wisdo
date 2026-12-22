@@ -1,6 +1,8 @@
 ---
 import SEO from '@components/SEO.astro';
 import Analytics from '@components/Analytics.astro';
+import Gtm from '@components/Gtm.astro';
+import GtmNoscript from '@components/GtmNoscript.astro';
 import SiteNav from '@components/site/SiteNav.astro';
 import SiteFooter from '@components/site/SiteFooter.astro';
 import '@styles/responsive.css';
@@ -52,9 +54,11 @@ const {
       ogType={ogType}
     />
     <slot name="head" />
+    <Gtm />
     <Analytics />
   </head>
   <body>
+    <GtmNoscript />
     <div style="background:#0a0a0a; color:#ffffff; font-family:'Inter',system-ui,sans-serif; min-height:100vh;">
       <SiteNav active={active} />
       <main>
