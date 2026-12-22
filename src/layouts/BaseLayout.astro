@@ -1,6 +1,8 @@
 ---
 import SEO from '@components/SEO.astro';
 import Analytics from '@components/Analytics.astro';
+import Gtm from '@components/Gtm.astro';
+import GtmNoscript from '@components/GtmNoscript.astro';
 import Nav from '@components/Nav.astro';
 import '@styles/global.css';
 
@@ -48,9 +50,11 @@ const user = Astro.locals.user
       canonical={canonical}
       ogImage={ogImage}
     />
+    <Gtm />
     <Analytics />
   </head>
   <body>
+    <GtmNoscript />
     <Nav user={user} variant={navVariant} />
     <main>
       <slot />
