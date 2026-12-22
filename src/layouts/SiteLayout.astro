@@ -1,5 +1,6 @@
 ---
 import SEO from '@components/SEO.astro';
+import Analytics from '@components/Analytics.astro';
 import SiteNav from '@components/site/SiteNav.astro';
 import SiteFooter from '@components/site/SiteFooter.astro';
 import '@styles/responsive.css';
@@ -51,6 +52,7 @@ const {
       ogType={ogType}
     />
     <slot name="head" />
+    <Analytics />
   </head>
   <body>
     <div style="background:#0a0a0a; color:#ffffff; font-family:'Inter',system-ui,sans-serif; min-height:100vh;">
