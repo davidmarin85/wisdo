@@ -8,6 +8,21 @@ Every SEO agent reads this file first. If a rule here conflicts with a task, sto
 - Path to win: informational search, then guide or diagnosis tool, then free diagnosis, then call.
 - Cluster by commercial keyword: one pillar plus satellite guides, one piece per week. Choose the keyword by intent, not by volume.
 
+## SEO team
+| Role | Agent | Owns |
+|---|---|---|
+| Lead | seo-lider | Weekly plan, priorities, decision log |
+| Researcher | seo-investigador | Keywords, SERP, briefs |
+| Writer | seo-redactor | Drafts |
+| Engineer | seo-ingeniero-onpage | Technical and on-page changes, always by PR |
+| CRO | seo-cro | Funnel, hypotheses, measurement plan |
+| Links | seo-enlaces | Link profile, opportunities, outreach drafts |
+| Monitor | seo-monitor | Search Console, GA4 and AI visibility, read-only |
+
+- Hand-offs: brief (researcher), draft (writer), David's OK, PR (engineer), measurement (monitor). CRO and Links propose, the engineer implements.
+- Nobody contacts another site, person or company. Links drafts the message; David sends it.
+- No bought links, link networks or mass exchanges.
+
 ## Data
 - DataForSEO is the only source of search volume. HTTP 402 means no balance: stop and tell David.
 - Before every DataForSEO call, state the estimated cost and wait for David's OK. After the call, log the spend in project memory (areas/seo-wisdo.md) and in the ClickUp task "Registro de gasto DataForSEO".
