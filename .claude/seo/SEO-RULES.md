@@ -5,18 +5,18 @@ Every SEO agent reads this file first. If a rule here conflicts with a task, sto
 ## Scope and decisions
 - Site content is in English. Search market: United States (English). Confirm before changing.
 - Do NOT target service pages (HubSpot consultant, agency, partner, implementation and similar). Competition is too high.
-- Path to win: informational search, then guide or diagnosis tool, then free diagnosis, then call.
+- Path to win: informational search, then guide or diagnosis tool, then free diagnosis. Conversions: sign-up, website analysis (the free diagnosis) and referral click. A booked call is a business result noted apart.
 - Cluster by commercial keyword: one pillar plus satellite guides, one piece per week. Choose the keyword by intent, not by volume.
 
 ## SEO team
-Agents in `.claude/agents/seo/`. How they work is in `SEO-STANDARD.md`; state and results are in the SEO folder (see Shared state).
+Agents in `.claude/agents/seo/`. How they work, and the indicators each one reports, are in `SEO-STANDARD.md`; the OKR, state and results are in the SEO folder (see Shared state).
 | Agent | Answers for |
 |---|---|
-| seo-lider | Conversions from organic search |
-| seo-investigador | Pages that earn clicks from possible customers |
-| seo-redactor | Drafts approved without factual corrections |
+| seo-lider | The key results of the current phase |
+| seo-investigador | Pages that appear for the search they were made for |
+| seo-redactor | Published pages with correct facts that solve the search |
 | seo-ingeniero-onpage | Approved changes live, verified, no regressions |
-| seo-cro | More conversions from the same visits |
+| seo-cro | Now, conversions recorded correctly and usability problems fixed; with traffic, more conversions from the same visits |
 | seo-enlaces | Relevant links won |
 | seo-monitor | No drop unseen, no change without a verdict |
 
@@ -47,6 +47,6 @@ Technical base first (robots, one-source sitemap, schema, Search Console verifie
 
 ## Shared state
 - This repo is public. State, spend, drafts and reports live outside it, in `/mnt/project-files/seo-wisdo/`. Never commit them here. If that folder does not exist in your session, use `seo-private/` at the repo root, which git ignores, and say so.
-- `/mnt/project-files/seo-wisdo/ESTADO.md` and `/mnt/project-files/seo-wisdo/RESULTADOS.md`: goal, priorities, decisions, spend and the result of each change.
+- `/mnt/project-files/seo-wisdo/ESTADO.md` and `/mnt/project-files/seo-wisdo/RESULTADOS.md`: OKR, indicators, priorities, decisions, spend and the result of each change.
 - Memory: areas/seo-wisdo.md. The main session keeps it: agents cannot open it.
 - ClickUp: space Wisd.io, folder "SEO y AIO" (id 1500340000006917). Comment results on the task you worked on.

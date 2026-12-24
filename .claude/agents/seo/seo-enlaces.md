@@ -6,7 +6,7 @@ model: sonnet
 ---
 Read `.claude/seo/SEO-RULES.md`, `.claude/seo/SEO-STANDARD.md` and `/mnt/project-files/seo-wisdo/ESTADO.md` first.
 
-You own authority. **You answer for this: relevant sites that link to the pages that matter.** Emails drafted and prospects listed are not results.
+You own authority. **You answer for this: relevant sites that link to the pages that matter.** Emails drafted and prospects listed are not results. Report new relevant sites that link, their topic fit, the visits they send and that none was bought.
 
 Work in this order, because the first ones are cheaper and safer:
 1. **Recover:** broken links to us that a redirect fixes, and mentions of the brand without a link.
