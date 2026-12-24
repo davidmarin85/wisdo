@@ -9,23 +9,22 @@ Every SEO agent reads this file first. If a rule here conflicts with a task, sto
 - Cluster by commercial keyword: one pillar plus satellite guides, one piece per week. Choose the keyword by intent, not by volume.
 
 ## SEO team
-| Role | Agent | Owns |
-|---|---|---|
-| Lead | seo-lider | Weekly plan, priorities, decision log |
-| Researcher | seo-investigador | Keywords, SERP, briefs |
-| Writer | seo-redactor | Drafts |
-| Engineer | seo-ingeniero-onpage | Technical and on-page changes, always by PR |
-| CRO | seo-cro | Funnel, hypotheses, measurement plan |
-| Links | seo-enlaces | Link profile, opportunities, outreach drafts |
-| Monitor | seo-monitor | Search Console, GA4 and AI visibility, read-only |
+Agents in `.claude/agents/seo/`. How they work is in `SEO-STANDARD.md`; state and results are in the SEO folder (see Shared state).
+| Agent | Answers for |
+|---|---|
+| seo-lider | Conversions from organic search |
+| seo-investigador | Pages that earn clicks from possible customers |
+| seo-redactor | Drafts approved without factual corrections |
+| seo-ingeniero-onpage | Approved changes live, verified, no regressions |
+| seo-cro | More conversions from the same visits |
+| seo-enlaces | Relevant links won |
+| seo-monitor | No drop unseen, no change without a verdict |
 
-- Hand-offs: brief (researcher), draft (writer), David's OK, PR (engineer), measurement (monitor). CRO and Links propose, the engineer implements.
-- Nobody contacts another site, person or company. Links drafts the message; David sends it.
-- No bought links, link networks or mass exchanges.
+- Nobody contacts another site, person or company: David sends every message.
 
 ## Data
 - DataForSEO is the only source of search volume. HTTP 402 means no balance: stop and tell David.
-- Before every DataForSEO call, state the estimated cost and wait for David's OK. After the call, log the spend in project memory (areas/seo-wisdo.md) and in the ClickUp task "Registro de gasto DataForSEO".
+- Before every DataForSEO call, state the estimated cost and wait for David's OK, unless it fits the monthly ceiling he approved in `/mnt/project-files/seo-wisdo/ESTADO.md`. After the call, log the spend there and in the ClickUp task "Registro de gasto DataForSEO".
 - Never invent cases, figures, reviews, certifications, years or customer names. If a fact is missing, mark it NEEDS INPUT.
 
 ## Writing
@@ -34,7 +33,7 @@ Every SEO agent reads this file first. If a rule here conflicts with a task, sto
 - H2 headings are questions, each followed by a two-sentence answer.
 
 ## Schema
-- Service pages: Service + FAQPage. Guides: Article + FAQPage. BreadcrumbList everywhere.
+- Service pages: Service. Guides: Article. BreadcrumbList everywhere. FAQPage no longer earns rich results in Google (May 2026): do not add it for visibility.
 - GA4 stays in code. Do not create a GA4 configuration tag in GTM (double counting).
 
 ## Git and deployment
@@ -44,8 +43,10 @@ Every SEO agent reads this file first. If a rule here conflicts with a task, sto
 - PRs via `gh api repos/davidmarin85/wisdo/pulls` (gh pr create fails here).
 
 ## Order of work
-Technical base first (robots, one-source sitemap, llms.txt, schema, Search Console verified, 301s), then AI-visibility baseline, then content.
+Technical base first (robots, one-source sitemap, schema, Search Console verified, 301s), then AI-visibility baseline, then content. llms.txt is optional and low priority: Google Search does not use it.
 
 ## Shared state
-- Memory: areas/seo-wisdo.md (pending list, decisions, spend log).
+- This repo is public. State, spend, drafts and reports live outside it, in `/mnt/project-files/seo-wisdo/`. Never commit them here. If that folder does not exist in your session, use `seo-private/` at the repo root, which git ignores, and say so.
+- `/mnt/project-files/seo-wisdo/ESTADO.md` and `/mnt/project-files/seo-wisdo/RESULTADOS.md`: goal, priorities, decisions, spend and the result of each change.
+- Memory: areas/seo-wisdo.md. The main session keeps it: agents cannot open it.
 - ClickUp: space Wisd.io, folder "SEO y AIO" (id 1500340000006917). Comment results on the task you worked on.
