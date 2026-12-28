@@ -1,4 +1,5 @@
 // Catálogo de wisdo Market. Solo herramientas con programa de afiliado activo
+// o, en el caso de Claude, enlace de referido
 // (enlaces en src/data/partner-links.ts; el botón pasa por /go/{slug}/).
 //
 // Datos comprobados el 30/09/2026:
@@ -220,6 +221,19 @@ export const tools: Tool[] = [
     rating: 4.7, reviewCount: 301, ratingUrl: 'https://www.g2.com/sellers/n8n-gmbh',
     tags: ['Automation', 'AI agents'], mono: 'n8', color: '#EA4B71', cta: 'Try n8n',
     externalUrl: 'https://n8n.io/',
+  },
+  // Precio comprobado el 28/12/2026. Sin valoración de G2: no se pudo verificar.
+  // La semana gratis sale de los pases de invitado de Claude, que son limitados:
+  // cuando se agoten o caduquen, quitar la oferta de priceLabel y description.
+  // Sus condiciones piden avisar de la recompensa donde se publique el enlace.
+  {
+    name: 'Claude', slug: 'claude', category: 'Automation', categorySlug: 'automation',
+    tagline: 'AI assistant for writing, research and coding.',
+    description: 'Drafts copy, analyzes documents and data, and helps build automations. Our guest pass gives 7 days of Pro if you have never had a paid Claude plan or trial, while passes last. Card required; it renews as a paid plan unless you cancel. Referral link: we may get a reward if you subscribe.',
+    bestFor: 'Content, research and everyday AI work',
+    pricing: 'freemium', priceLabel: 'Free plan · 7-day Pro guest pass',
+    tags: ['AI assistant', 'Content'], mono: 'Cl', color: '#D97757', cta: 'Try Claude',
+    externalUrl: 'https://claude.com/',
   },
 
   // — Ads & analytics —
