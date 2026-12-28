@@ -47,6 +47,11 @@ export const PARTNER_LINKS: PartnerLink[] = [
   { slug: 'webinarjam', name: 'WebinarJam', url: 'https://try.kartra.com/05ob6sfzbfft-26ysr' },
   { slug: 'everwebinar', name: 'EverWebinar', url: 'https://try.kartra.com/adpn2uo9qyam-xvggcn' },
 
+  // Asistentes de IA. Claude no es de PartnerStack: es el enlace de pases de
+  // invitado de David. Los pases son limitados y el enlace deja de funcionar si
+  // se cancela su suscripción.
+  { slug: 'claude', name: 'Claude', url: 'https://claude.ai/referral/idf8vnMKAA' },
+
   // Analítica y anuncios
   { slug: 'whatconverts', name: 'WhatConverts', url: 'https://partners.whatconverts.com/4t19z6ccc8li' },
   { slug: 'birch', name: 'Bïrch', url: 'https://join.bir.ch/zdvcx9ktp36i', aliases: ['Birch', 'Revealbot'] },
