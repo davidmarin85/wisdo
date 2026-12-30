@@ -5,7 +5,7 @@
 // ?next= (por defecto /dashboard/).
 import SiteLayout from '@layouts/SiteLayout.astro';
 import { createSupabaseServerClient } from '@lib/supabase';
-import { getOAuthRedirectUrl } from '@lib/auth';
+import { getOAuthRedirectUrl, LOGIN_EMAIL_COOKIE } from '@lib/auth';
 
 const supabase = createSupabaseServerClient({ request: Astro.request, cookies: Astro.cookies });
 const { data: { user } } = await supabase.auth.getUser();
@@ -16,7 +16,7 @@ const next = rawNext.startsWith('/') && !rawNext.startsWith('//') ? rawNext : '/
 if (user) return Astro.redirect(next, 302);
 
 const sent = Astro.url.searchParams.get('sent') === '1';
-const sentTo = (Astro.url.searchParams.get('email') ?? '').slice(0, 254);
+const sentTo = (Astro.cookies.get(LOGIN_EMAIL_COOKIE)?.value ?? '').slice(0, 254);
 const error = Astro.url.searchParams.get('error');
 
 const ERRORS: Record<string, string> = {
