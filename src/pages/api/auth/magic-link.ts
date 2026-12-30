@@ -7,7 +7,7 @@
 // diagnóstico, y los diagnósticos se le asocian por ese email.
 import type { APIRoute } from 'astro';
 import { createSupabaseServerClient } from '@lib/supabase';
-import { getOAuthRedirectUrl } from '@lib/auth';
+import { getOAuthRedirectUrl, LOGIN_EMAIL_COOKIE } from '@lib/auth';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -53,5 +53,13 @@ export const POST: APIRoute = async ({ request, cookies, redirect }) => {
     return redirect(`${back}&error=${code}`, 303);
   }
 
-  return redirect(`${back}&sent=1&email=${encodeURIComponent(email)}`, 303);
+  // /login/ enseña a qué email se envió. Va en una cookie corta y no en la URL.
+  cookies.set(LOGIN_EMAIL_COOKIE, email, {
+    path: '/login/',
+    maxAge: 600,
+    httpOnly: true,
+    sameSite: 'lax',
+    secure: import.meta.env.PROD,
+  });
+  return redirect(`${back}&sent=1`, 303);
 };

@@ -1,6 +1,9 @@
 import type { AstroCookies } from 'astro';
 import { createSupabaseServerClient } from './supabase';
 
+/** Email al que se acaba de enviar el enlace de acceso, para enseñarlo en /login/. */
+export const LOGIN_EMAIL_COOKIE = 'wisdo_login_email';
+
 interface AuthClientOptions {
   request: Request;
   cookies: AstroCookies;
