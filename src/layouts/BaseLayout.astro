@@ -1,6 +1,7 @@
 ---
 import SEO from '@components/SEO.astro';
 import Analytics from '@components/Analytics.astro';
+import SignupEvent from '@components/SignupEvent.astro';
 import Gtm from '@components/Gtm.astro';
 import GtmNoscript from '@components/GtmNoscript.astro';
 import Nav from '@components/Nav.astro';
@@ -52,6 +53,7 @@ const user = Astro.locals.user
     />
     <Gtm />
     <Analytics />
+    <SignupEvent />
   </head>
   <body>
     <GtmNoscript />

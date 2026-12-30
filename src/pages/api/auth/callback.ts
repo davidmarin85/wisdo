@@ -9,6 +9,7 @@
 import type { APIRoute } from 'astro';
 import type { EmailOtpType } from '@supabase/supabase-js';
 import { createSupabaseServerClient } from '@lib/supabase';
+import { flagSignup } from '@lib/signup-flag';
 
 const OTP_TYPES = new Set<EmailOtpType>(['email', 'magiclink', 'signup', 'recovery', 'invite', 'email_change']);
 
@@ -25,20 +26,22 @@ export const GET: APIRoute = async ({ request, cookies, redirect }) => {
   const supabase = createSupabaseServerClient({ request, cookies });
 
   if (tokenHash && type && OTP_TYPES.has(type)) {
-    const { error } = await supabase.auth.verifyOtp({ token_hash: tokenHash, type });
+    const { data, error } = await supabase.auth.verifyOtp({ token_hash: tokenHash, type });
     if (error) {
       console.error('[auth/callback] verifyOtp error:', error.status, error.message);
       return fail('auth_failed');
     }
+    flagSignup(cookies, data.user, 'email');
     return redirect(safePath, 302);
   }
 
   if (code) {
-    const { error } = await supabase.auth.exchangeCodeForSession(code);
+    const { data, error } = await supabase.auth.exchangeCodeForSession(code);
     if (error) {
       console.error('[auth/callback] exchangeCodeForSession error:', error.message);
       return fail('auth_failed');
     }
+    flagSignup(cookies, data.user, 'google');
     return redirect(safePath, 302);
   }
 
