@@ -9,4 +9,19 @@
   gtag('js', new Date());
 
   gtag('config', 'G-3FN4Z59RPY');
+
+  // Clics en enlaces de afiliado (/go/{slug}/?from=…&lead=…). Un solo listener
+  // para todos. Se manda la herramienta y el origen, nunca el id del lead.
+  // auxclick: abrir en otra pestaña con el botón central.
+  function trackAffiliateClick(e) {
+    if (e.type === 'auxclick' && e.button !== 1) return;
+    var link = e.target instanceof Element && e.target.closest('a[href^="/go/"]');
+    if (!link) return;
+    gtag('event', 'affiliate_click', {
+      tool: link.pathname.split('/')[2],
+      click_source: new URLSearchParams(link.search).get('from') || 'otro',
+    });
+  }
+  document.addEventListener('click', trackAffiliateClick, true);
+  document.addEventListener('auxclick', trackAffiliateClick, true);
 </script>
