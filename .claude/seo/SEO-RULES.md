@@ -25,6 +25,8 @@ Agents in `.claude/agents/seo/`. How they work, and the indicators each one repo
 ## Data
 - DataForSEO is the only source of search volume. HTTP 402 means no balance: stop and tell David.
 - Before every DataForSEO call, state the estimated cost and wait for David's OK, unless it fits the monthly ceiling he approved in `/mnt/project-files/seo-wisdo/ESTADO.md`. After the call, log the spend there and in the ClickUp task "Registro de gasto DataForSEO".
+- Search Console and Analytics: read them with `node .claude/seo/google-data.mjs` (Google's API, read-only, free). Run `export NODE_USE_ENV_PROXY=1` first in the same command, and `check <propertyId>` before the first query. The commands are at the top of the file and the GA4 property id is in ESTADO.md. If it says the key is missing or refused, use the Pipeboard tools, which have a monthly limit, and say which source you used.
+- The Google key lives only in the `GOOGLE_SEO_KEY` environment variable. Never print it, copy it to a file or commit it.
 - Never invent cases, figures, reviews, certifications, years or customer names. If a fact is missing, mark it NEEDS INPUT.
 
 ## Writing
