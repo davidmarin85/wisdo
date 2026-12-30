@@ -239,6 +239,9 @@ const STEPS = [
         setStep('stack', 'done', 'Ready');
         statusEl.textContent = 'Analysis complete';
         pending = { id: String(event.id), redirect: String(event.redirect) };
+        // Conversión en GA4. En el dashboard no hay gtag y no se envía. No se
+        // manda la web analizada ni el id del lead.
+        window.gtag?.('event', 'website_analysis');
         await sleep(600);
         if (knownEmail) {
           statusEl.textContent = 'Preparing your diagnosis…';

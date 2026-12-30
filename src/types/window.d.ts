@@ -1,5 +1,6 @@
 // Extend Window with globals injected by Google Tag Manager / Consent Mode
 interface Window {
-  gtag(...args: unknown[]): void;
+  /** Solo existe en las páginas con <Analytics /> (no en el dashboard). */
+  gtag?(...args: unknown[]): void;
   dataLayer: unknown[];
 }

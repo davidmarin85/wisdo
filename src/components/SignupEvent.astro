@@ -1,0 +1,35 @@
+---
+// Envía sign_up a GA4 una sola vez, si /api/auth/callback dejó la marca de
+// cuenta recién creada (src/lib/signup-flag.ts). Va en los layouts públicos,
+// después de <Analytics />, y en el del dashboard. El dashboard es privado y no
+// lleva Analytics: solo en esa primera visita se carga la etiqueta, sin
+// page_view y con /login/ como página, para no mandar nada del panel.
+import { SIGNUP_COOKIE } from '@lib/signup-flag';
+---
+
+<script is:inline define:vars={{ SIGNUP_COOKIE }}>
+  (function () {
+    var match = document.cookie.match(new RegExp('(?:^|; )' + SIGNUP_COOKIE + '=(email|google)(?:;|$)'));
+    if (!match) return;
+    // Se borra antes de enviar: recargar la página no debe contarlo otra vez.
+    document.cookie = SIGNUP_COOKIE + '=; path=/; max-age=0';
+
+    if (!window.gtag) {
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      window.gtag('js', new Date());
+      window.gtag('config', 'G-3FN4Z59RPY', {
+        send_page_view: false,
+        page_location: window.location.origin + '/login/',
+        page_title: 'Sign up',
+        // Se vuelve de Google o del correo: que no cambie el origen de la visita.
+        ignore_referrer: true,
+      });
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=G-3FN4Z59RPY';
+      document.head.appendChild(s);
+    }
+    window.gtag('event', 'sign_up', { method: match[1] });
+  })();
+</script>

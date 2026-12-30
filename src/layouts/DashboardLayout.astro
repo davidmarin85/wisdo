@@ -3,6 +3,7 @@
 // derecha. Mismo lenguaje visual que /diagnosis/ (fondo #0a0a0a, tarjetas
 // #141414, acento #13C28A (verde de marca), Inter + JetBrains Mono). Siempre noindex.
 import SEO from '@components/SEO.astro';
+import SignupEvent from '@components/SignupEvent.astro';
 import { BOOK_A_CALL_URL } from '@data/site';
 import type { User } from '@supabase/supabase-js';
 
@@ -60,6 +61,7 @@ const ICONS: Record<NavItem['icon'], string> = {
       rel="stylesheet"
     />
     <SEO title={`${title} — wisdo`} description="Your wisdo dashboard" noindex={true} />
+    <SignupEvent />
   </head>
   <body>
     <div class="db">
