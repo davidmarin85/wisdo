@@ -25,7 +25,7 @@ wisdo joins the client's growth effort as their operations partner rather than h
 ## Operating Context
 
 - Public marketing site (Astro, deployed on Vercel): home, Solutions, AI & Automation, wisdo Market (`/market/`), free diagnosis (`/diagnosis/`), contact and "Book a call".
-- wisdo Market: 28 vetted tools across 9 categories (`src/data/tools.ts`), with category filters, a 3-way comparator and a full comparison table. Shared component `src/components/site/MarketSections.astro`, shown on both `/market/` and the home.
+- wisdo Market: 29 vetted tools across 9 categories (`src/data/tools.ts`), with category filters, a 3-way comparator and a full comparison table. Shared component `src/components/site/MarketSections.astro`, shown on both `/market/` and the home.
 - Diagnosis: the visitor enters their website and gets a recommended stack (which tools, what each does, what it costs).
 - Logged-in dashboard (`/dashboard/`) with analyses and reports, backed by Supabase.
 - Affiliate clicks go through `/go/{slug}/` for tracking before redirecting to the partner link.
